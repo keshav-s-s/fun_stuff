@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffe6f0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Comic Sans MS', 'Poppins', cursive;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff0f6;
+      padding: 40px 60px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 420px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 2.3rem;
+      margin-bottom: 20px;
+    }
+
+    #message {
+      min-height: 40px;
+      color: #c2255c;
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      transition: opacity 0.3s ease;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      transform: scale(1);
+    }
+
+    #noBtn {
+      background-color: #adb5bd;
+      color: white;
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Heartbeat pulse */
+    @keyframes pulse {
+      0%   { transform: scale(var(--base-scale)); }
+      30%  { transform: scale(calc(var(--base-scale) * 1.15)); }
+      60%  { transform: scale(var(--base-scale)); }
+      100% { transform: scale(calc(var(--base-scale) * 1.08)); }
+    }
+
+    .pulse {
+      animation: pulse 0.6s ease;
+    }
+
+    /* Celebration screen */
+
+    .celebration {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #ffe6f0;
+      z-index: 10;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .celebration h2 {
+      margin-top: 60px;
+      font-size: 3rem;
+      color: #e03131;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    .gif {
+      position: absolute;
+      width: 150px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💕</h1>
+    <div id="message"></div>
+
+    <div class="buttons">
+      <button id="noBtn">NO 😐</button>
+      <button id="yesBtn">YES 😍</button>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebration">
+    <h2>BEST DECISION EVER 💖💖💖</h2>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const celebration = document.getElementById("celebration");
+
+    const noMessages = [
+      "Are you sure? 🤨",
+      "Like… REALLY sure? 😐",
+      "Think again. Slowly. 😏",
+      "This feels incorrect 👀",
+      "Your finger slipped, didn’t it?",
+      "I’ll ignore that one",
+      "Even fate is judging you",
+      "This button is panicking",
+      "Confidence level: low",
+      "Okay… this option is expiring"
+    ];
+
+    /* 🎬 GIF SOURCES */
+    const gifSources = [
+      "https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif",
+      "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+      "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+      "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+    ];
+
+    /* 🚀 PRELOAD GIFS */
+    const preloadedGifs = [];
+    gifSources.forEach(src => {
+      const img = new Image();
+      img.src = src;
+      preloadedGifs.push(img);
+    });
+
+    let msgIndex = 0;
+    let yesScale = 1;
+    let noScale = 1;
+    let noOpacity = 1;
+
+    noBtn.addEventListener("click", () => {
+      // Message
+      message.style.opacity = 0;
+      setTimeout(() => {
+        message.textContent = noMessages[msgIndex % noMessages.length];
+        message.style.opacity = 1;
+        msgIndex++;
+      }, 150);
+
+      // Scale logic
+      yesScale = Math.min(yesScale + 0.12, 3.2);
+      noScale = Math.max(noScale - 0.1, 0.15);
+      noOpacity = Math.max(noOpacity - 0.12, 0);
+
+      // YES pulse
+      yesBtn.style.setProperty("--base-scale", yesScale);
+      yesBtn.classList.remove("pulse");
+      void yesBtn.offsetWidth;
+      yesBtn.classList.add("pulse");
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      // NO fade + shrink
+      noBtn.style.transform = `scale(${noScale})`;
+      noBtn.style.opacity = noOpacity;
+
+      // Final vanish
+      if (noOpacity <= 0.05) {
+        noBtn.style.pointerEvents = "none";
+        noBtn.textContent = "";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      celebration.style.display = "block";
+
+      // Hearts (instant feedback)
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        celebration.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 120);
+
+      // GIFs (instant – already cached)
+      preloadedGifs.forEach(preImg => {
+        const img = preImg.cloneNode();
+        img.className = "gif";
+        img.style.left = Math.random() * 80 + "vw";
+        img.style.top = Math.random() * 70 + "vh";
+        celebration.appendChild(img);
+      });
+    });
+  </script>
+
+</body>
+</html>
