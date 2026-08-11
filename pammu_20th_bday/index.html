@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Pammu ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<canvas id="constellation"></canvas>
+
+<audio id="bgMusic" loop autoplay>
+    <source src="music/your-romantic-song.mp3" type="audio/mp3">
+</audio>
+
+<div class="overlay"></div>
+
+<div id="introScreen" class="intro-screen">
+    <h3>May 28th, 2006 ✨</h3>
+    <h1>A Star Was Born ❤️</h1>
+
+    <p>
+        Somewhere in the universe,
+        destiny quietly prepared the girl
+        who would someday become my entire world.
+    </p>
+
+    <h2 id="countdown"></h2>
+
+    <button onclick="startStory()">
+        Begin Pammu's Universe ❤️
+    </button>
+</div>
+
+<div id="storyContainer" class="story-container hidden">
+
+    <div class="chapter active" id="chapter1">
+        <h2>Chapter 1 — The Beginning</h2>
+
+        <img src="images/photo1.jpg" class="story-image">
+
+        <p>
+            March 12th 2025.
+            The day i asked you to be a part of my story.
+        </p>
+
+        <div class="choices">
+            <button onclick="nextChapter('chapter2')">
+                Relive Our Late Night Calls 🌙
+            </button>
+
+            <button onclick="nextChapter('chapter3')">
+                The Day I Knew It Was You ✨
+            </button>
+        </div>
+    </div>
+
+    <div class="chapter" id="chapter2">
+        <h2>The Late Night Calls 🌙</h2>
+
+        <img src="images/photo2.jpg" class="story-image">
+
+        <p>
+            Hours felt like minutes whenever we talked.
+            Somehow those became my favorite nights.
+        </p>
+
+        <button onclick="nextChapter('chapter4')">
+            Continue ❤️
+        </button>
+    </div>
+
+    <div class="chapter" id="chapter3">
+        <h2>The Day I Realized It Was You ✨</h2>
+
+        <img src="images/photo3.jpg" class="story-image">
+
+        <p>
+            One random day I caught myself smiling at my phone because of you.
+            That's when I knew.
+        </p>
+
+        <button onclick="nextChapter('chapter4')">
+            Continue ❤️
+        </button>
+    </div>
+
+    <div class="chapter" id="chapter4">
+        <h2>The Truth ❤️</h2>
+
+        <img src="images/photo4.jpg" class="story-image">
+
+        <p>
+            You became my peace.
+            My safe place.
+            My favorite person.
+        </p>
+
+        <button onclick="nextChapter('chapter5')">
+            Final Surprise 🎂
+        </button>
+    </div>
+
+    <div class="chapter" id="chapter5">
+        <h2>Happy 20th Birthday Bhavine ❤️</h2>
+
+        <img src="images/photo5.jpg" class="story-image">
+
+        <p>
+            Thank you for existing.
+            Thank you for loving me.
+            Thank you for being my Pammu.
+        </p>
+
+        <div class="final-message">
+            To The Most Beautiful 20-Year-Old In My Universe ❤️
+        </div>
+
+        <button class="ending-button" onclick="restartChoices()">
+            Choose The Other Path ❤️
+        </button>
+    </div>
+
+</div>
+
+<div id="secretOverlay" class="hidden">
+    <div class="secret-box">
+
+        <h1>Our Favorite Memories ❤️</h1>
+
+        <button onclick="closeSecret()">
+            ⬅ Go Back
+        </button>
+
+        <div class="gallery-grid">
+            <img src="images/photo1.jpg">
+            <img src="images/photo2.jpg">
+            <img src="images/photo3.jpg">
+            <img src="images/photo4.jpg">
+            <img src="images/photo5.jpg">
+        </div>
+
+    </div>
+</div>
+
+<div id="stars-container"></div>
+
+<button id="secretButton" onclick="openSecret()">
+    Secret ❤️
+</button>
+
+<button id="restartButton" onclick="resetStory()">
+    Restart Story 🔄
+</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>

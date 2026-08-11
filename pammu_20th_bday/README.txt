@@ -1,0 +1,6 @@
+PUT YOUR MP3 FILE INSIDE THE music FOLDER
+AND RENAME IT EXACTLY TO:
+
+your-romantic-song.mp3
+
+THEN OPEN index.html USING LIVE SERVER.
